@@ -62,6 +62,26 @@ The server uses standard MCP stdio. The agent starts it and discovers
 `get_timetable`; credentials are loaded from the private config file, not the
 agent configuration.
 
+## Claude Code setup
+
+After installing the binary and creating the credentials file above, register
+the MCP server for all your Claude Code projects:
+
+```sh
+claude mcp add --scope user --transport stdio webuntis -- \
+  "$HOME/.local/bin/webuntis-timetable-mcp"
+```
+
+Claude Code starts the server when needed. Run `claude mcp list` to check its
+status, or `/mcp` inside Claude Code to review or approve the connection. Do not
+put WebUntis credentials in the MCP command or Claude configuration; the server
+loads them from its local `.env` file.
+
+If you built from source instead of installing a release, replace the command
+path with `"$PWD/target/release/webuntis-timetable-mcp"` while in the project
+directory. A reusable prompt for timetable requests is in
+[CLAUDE_CODE_AGENT_PROMPT.md](./CLAUDE_CODE_AGENT_PROMPT.md).
+
 ## Tool
 
 `get_timetable(start?, end?)` accepts optional `YYYY-MM-DD` dates. If omitted,
