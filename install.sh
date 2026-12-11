@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 
-repo="KnitnatsnoK/WebUntisServer"
+repo="TheMille-Dev/WebUntis-MCP"
 install_dir="${WEBUNTIS_MCP_INSTALL_DIR:-$HOME/.local/bin}"
 config_home="${XDG_CONFIG_HOME:-$HOME/.config}"
 
@@ -11,8 +11,8 @@ if [ "$(uname -s)" != "Linux" ]; then
 fi
 
 case "$(uname -m)" in
-    x86_64) target="x86_64-unknown-linux-musl" ;;
-    aarch64|arm64) target="aarch64-unknown-linux-musl" ;;
+    x86_64) target="x86_64-unknown-linux-gnu" ;;
+    aarch64|arm64) target="aarch64-unknown-linux-gnu" ;;
     *)
         echo "Unsupported Linux architecture: $(uname -m)" >&2
         exit 1
@@ -52,6 +52,20 @@ config_dir="${config_home}/webuntis-timetable-mcp"
 mkdir -p "$config_dir"
 chmod 700 "$config_dir"
 if [ -f "${config_dir}/.env" ]; then
+    chmod 600 "${config_dir}/.env"
+else
+    cat > "${config_dir}/.env" <<'EOF'
+# Fill in your WebUntis settings here (all four lines are required).
+# How to find them: open WebUntis in your browser and log in.
+#   WEBUNTIS_SERVER_BASE = address bar up to /WebUntis, e.g.
+#     https://<school>.webuntis.com/WebUntis
+#   WEBUNTIS_SCHOOL = "school" value in the login URL (?school=...), case-sensitive
+#   WEBUNTIS_USER / WEBUNTIS_PASSWORD = your normal WebUntis login
+WEBUNTIS_SERVER_BASE=https://<your-school>.webuntis.com/WebUntis
+WEBUNTIS_SCHOOL=<school-name>
+WEBUNTIS_USER=<your-username>
+WEBUNTIS_PASSWORD=<your-password>
+EOF
     chmod 600 "${config_dir}/.env"
 fi
 

@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "webuntis": {
+      "command": "<ABSOLUTE_PATH_TO_REPO>\\target\\release\\webuntis-timetable-mcp.exe",
+      "env": {
+        "WEBUNTIS_ENV_FILE": "<ABSOLUTE_PATH_TO_REPO>\\.env"
+      }
+    }
+  }
+}
